@@ -6,8 +6,8 @@ Lesser General Public License, version 2.1**:
 
 | Library | Version | Licence |
 |---|---|---|
-| [FFmpeg](https://ffmpeg.org) (libavcodec, libavformat, libavutil, libswresample, libswscale) | 9.0.2 with 7 patches | LGPL-2.1-or-later (built without `--enable-gpl`, `--enable-version3`, `--enable-nonfree`) |
-| [LibRaw](https://www.libraw.org) | 0.21.3 | LGPL-2.1 (chosen from its LGPL-2.1 / CDDL-1.0 dual licence) |
+| [FFmpeg](https://ffmpeg.org) (libavcodec, libavformat, libavutil, libswresample, libswscale) | 9.0.2 – with 7 patches (native builds b2b70aff, 96d9f764) or 74 patches (f1364b9f) | LGPL-2.1-or-later (built without `--enable-gpl`, `--enable-version3`, `--enable-nonfree`) |
+| [LibRaw](https://www.libraw.org) | 0.21.3 (b2b70aff, 96d9f764) or 0.21.4 with 9 patches (f1364b9f) | LGPL-2.1 (chosen from its LGPL-2.1 / CDDL-1.0 dual licence) |
 | [codec2](https://github.com/drowe67/codec2) | 1.2.0 + 108 commits (310777b) | LGPL-2.1 |
 
 As LGPL-2.1 (sections 4 and 6) requires, this repository provides, for every Galify build that
@@ -31,8 +31,29 @@ one native build.
 
 | Native build | App version (versionCode) | Status | Release | File | Package published | Availability |
 |---|---|---|---|---|---|---|
+| **f1364b9f** | 1.1.0 (3) | **Published before distribution** (release candidate; not yet distributed) | [galify-1.1.0-build3-lib-f1364b9f](https://github.com/muhammad-ahsan-m/galify-lgpl-sources/releases/tag/galify-1.1.0-build3-lib-f1364b9f) | `galify-1.1.0-build3-lib-f1364b9f-lgpl.zip` | 2026-12-24 | Available; at least 3 years after this build was last distributed |
 | **b2b70aff** | 1.0.0 (1) | **Prepared for Google Play distribution** | [galify-1.0.0-build1-lib-b2b70aff](https://github.com/muhammad-ahsan-m/galify-lgpl-sources/releases/tag/galify-1.0.0-build1-lib-b2b70aff) | `galify-1.0.0-build1-lib-b2b70aff-lgpl.zip` | 2026-11-11 | Available; at least 3 years after this build was last distributed |
 | 96d9f764 | 1.0.0 (1) | Earlier build of 7 October 2026 | [galify-1.0.0-build1](https://github.com/muhammad-ahsan-m/galify-lgpl-sources/releases/tag/galify-1.0.0-build1) | `galify-1.0.0-build1-lgpl.zip` | 2026-10-07 | Available; at least 3 years after this build was last distributed |
+
+### Native build f1364b9f - Galify 1.1.0 (versionCode 3), release candidate
+
+* Release: [galify-1.1.0-build3-lib-f1364b9f](https://github.com/muhammad-ahsan-m/galify-lgpl-sources/releases/tag/galify-1.1.0-build3-lib-f1364b9f)
+* File: `galify-1.1.0-build3-lib-f1364b9f-lgpl.zip` (71,207,396 bytes)
+* File SHA-256: `92850af13bbc12442f29581d9a316c3e5871b884f4500f89866c60be4d42f20c`
+* `libffmpegJNI.so` SHA-256:
+  * arm64-v8a: `f1364b9f16b1069b1057b566061b0ddbe162d43b43f7eb299205cea78d512ded`
+  * armeabi-v7a: `98b0c946f531df205e30ff9d5ecb3e13eb1c6a58751abd46e3c9b9736f8a14fa`
+  * x86_64: `32731fdf7203216b4c8352037610f4e091a1bfc8dcb5e3c2eb82fbe78df911ff`
+* Contents: FFmpeg 9.0.2 with 74 patches (0001-0006 features, 0008-0073 security fixes, 0007 and 0074 change
+  notices), LibRaw 0.21.4 with 9 patches (8 upstream security fixes and a change notice), codec2 at commit 310777b.
+* Published 2026-12-24, before this build is distributed.
+* Correction note: `source/galify-native-build/FFMPEG_NOTICE.md` inside this package still names **LibRaw 0.21.3** in
+  six places (including its example rebuild command, `LIBRAW_SRC=$S/LibRaw-0.21.3`). The build uses **LibRaw 0.21.4**,
+  as the package's `README.txt`, `fetch_sources.sh` (pin and SHA-256), `source/LibRaw-0.21.4.tar.gz` and the licence
+  notice state; to rebuild, set `LIBRAW_SRC` to the extracted `LibRaw-0.21.4` folder. The file is kept unchanged so the
+  package stays exactly as verified.
+* An earlier local copy of the same native build, made for an internal, never-distributed build of 1.1.0 (3), was not
+  published (SHA-256 `b0f6bbdd…`: same sources and relinking kit, a `binaries.txt` naming that internal build).
 
 ### Native build b2b70aff - Galify 1.0.0 (versionCode 1), prepared for Google Play distribution
 
@@ -65,6 +86,7 @@ The exact APK and AAB each package belongs to are listed in that package's `bina
 
 1. Galify 1.0.0 (versionCode 1) as prepared for Google Play distribution uses native build
    **b2b70aff**. Once it is available on Google Play, installs from Play use this package.
+   Galify 1.1.0 (versionCode 3) uses native build **f1364b9f**.
 2. To check any installation: on a computer with `adb`, run
    `adb shell pm path com.ahsansoftware.galify`, pull the APK for your device's ABI (a Play
    install lists a `split_config.<abi>.apk`), and compute the SHA-256 of its
@@ -90,8 +112,8 @@ Older packages always stay available for the builds they correspond to.
 
 Inside each zip, `README.txt` explains the layout and the relinking steps:
 
-* `source/` - FFmpeg 9.0.2 (official tarball), LibRaw 0.21.3 (official tarball), codec2 at commit
-  310777b, and `galify-native-build/` (FFmpeg patches, compatibility files, `build_ffmpeg.sh`,
+* `source/` - FFmpeg 9.0.2 (official tarball), LibRaw (official tarball: 0.21.3 or 0.21.4, depending on the
+  build), codec2 at commit 310777b, and `galify-native-build/` (FFmpeg patches, compatibility files, `build_ffmpeg.sh`,
   `fetch_sources.sh`, and `FFMPEG_NOTICE.md` with the exact configuration).
 * `relink/<abi>/` (arm64-v8a, armeabi-v7a, x86_64) - `obj/` (Galify's object files), `lib/` (all
   static libraries) and `link.sh`. Relinking the unmodified kit reproduces that build's
